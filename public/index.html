@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nani Knits</title>
+<meta name="description" content="Every night Nani reads what I did on GitHub and knits one more row of a terrible sweater.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧶</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Nani Knits</h1>
+  <p id="intro">Every night, Nani reads what I did on GitHub and knits one more row of this sweater. She will not stop. It will never fit.</p>
+  <a class="tag-link" href="#latest">See her newest row</a>
+</header>
+<main>
+  <div id="sweater">
+    <canvas role="img" aria-label="A very long, very ugly knitted sweater. Each band is one night; the bands are listed as buttons."></canvas>
+    <div id="bands"></div>
+    <div id="needles" aria-hidden="true"><i></i><i></i><b></b></div>
+  </div>
+  <aside aria-live="polite">
+    <article id="note"><p>Nani is looking for her glasses.</p></article>
+  </aside>
+</main>
+<footer>
+  <p>Nani lives on a <a href="https://fly.io/sprites/">Fly.io Sprite</a>. She wakes at 6:05 each morning, reads public GitHub activity through a connector, and goes back to sleep. An owl means work after midnight. A hole means a repo nobody has touched for 30 days.</p>
+</footer>
+</body>
+</html>
