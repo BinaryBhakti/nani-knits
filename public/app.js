@@ -1,4 +1,6 @@
-import { MOTIFS, YARNS } from './pattern.js';
+import { GOLD, MOTIFS, YARNS as WOOL } from './pattern.js';
+
+const YARNS = { ...WOOL, [GOLD[0]]: GOLD[1] };
 
 const S = 8, COLS = 100, YOKE = 34, BAND = 12, L = 20, R = 80; // stitch size, sweater grid, body columns
 const ACCENT = '#ffc900', SLEEVE_END = 118;
@@ -45,6 +47,7 @@ function stitchAt(rows, r, c) {
   if (!line) return YARNS[row.yarn_a];
   const ch = line[(c - L) % line.length];
   if (ch === ' ') return null;
+  if (ch === 'r') return WOOL['tinsel red'];
   return ch === 'o' ? ACCENT : YARNS[ch === '#' ? row.yarn_b : row.yarn_a];
 }
 
@@ -78,6 +81,10 @@ function show(row, notebook) {
   document.querySelectorAll('.band').forEach((b) => b.setAttribute('aria-pressed', b.dataset.night === row.night));
   const facts = el('dl');
   const add = (k, v) => v && facts.append(el('dt', { textContent: k }), el('dd', { textContent: v }));
+  const p = row.promise;
+  add('You promised', p && `“${p.words}”`);
+  add(p?.verdict === 'kept' ? 'Kept' : 'Broken', p?.proof);
+  add('Excuse', p?.excuse && `“${p.excuse}”`);
   add(`Why ${row.motif}`, row.why);
   add('Where', row.repos.join(', '));
   add('What Nani did', row.steps?.map((s) => s.replaceAll('_', ' ')).join(', then '));
@@ -93,8 +100,12 @@ function show(row, notebook) {
 try {
   const res = await fetch('sweater.json');
   if (!res.ok) throw 0;
-  const { rows, notebook, user } = await res.json();
-  $('#intro').textContent = `Every night, Nani reads what ${user} did on GitHub and knits one more row of this sweater. ${rows.length} nights so far. She will not stop. It will never fit.`;
+  const { rows, notebook, user, promises = [] } = await res.json();
+  $('#intro').textContent = `Every night, Nani reads what ${user} did on GitHub and knits one more row of this sweater. ${rows.length} nights so far. Keep a promise and she knits gold. Break one and it is clowns, forever.`;
+  const count = (v) => rows.filter((r) => r.promise?.verdict === v).length;
+  $('#score').replaceChildren(el('b', { textContent: `Kept: ${count('kept')}` }), el('b', { textContent: `Broken: ${count('broken')}` }));
+  const open = promises.at(-1);
+  if (open) $('#score').append(el('span', { textContent: `She is watching: “${open.words}”` }));
   const height = draw(rows);
   rows.forEach((row, i) => {
     const [cls, n] = BITS[row.ornament];
@@ -103,7 +114,7 @@ try {
       bit.style.setProperty('--c', BRIGHT[(k + i) % 5]);
       return bit;
     }));
-    const band = el('button', { className: 'band', onclick: () => show(row, notebook) }, bits);
+    const band = el('button', { className: `band ${row.promise?.verdict ?? ''}`, onclick: () => show(row, notebook) }, bits);
     band.dataset.night = row.night;
     band.setAttribute('aria-label', `${day(row.night)}: ${row.motif}, with ${row.ornament}`);
     band.style.top = `${(YOKE + i * BAND) / height * 100}%`;

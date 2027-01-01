@@ -7,7 +7,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
-    "knit": "node --env-file-if-exists=.env nightly.js",
+    "knit": "node --env-file-if-exists=.env wake.js",
     "test": "node --test"
   }
 }

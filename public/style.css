@@ -21,6 +21,10 @@ main { display: grid; grid-template-columns: minmax(0, 800px) 320px; gap: 24px; 
 canvas { display: block; width: 100%; }
 .band { position: absolute; left: 20%; width: 60%; padding: 0; border: 0; background: none; cursor: pointer; }
 .band:hover, .band[aria-pressed=true] { outline: 4px dashed var(--ink); outline-offset: -2px; }
+#score { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; font-size: 21px; }
+#score span { flex-basis: 100%; }
+.kept::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, #fffb 50%, transparent 60%) 0 / 250% 100%; animation: shine 3s linear infinite; }
+@keyframes shine { from { background-position: 125% 0; } to { background-position: -125% 0; } }
 .bits { position: absolute; inset: 72% 0 -3%; display: flex; justify-content: space-around; align-items: center; pointer-events: none; }
 .bits i { flex: none; width: 5%; aspect-ratio: 1; border-radius: 50%; }
 .googly i { width: 6%; background: #fff; border: 2px solid #111; display: grid; place-items: center; }
